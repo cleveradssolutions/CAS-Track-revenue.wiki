@@ -62,10 +62,6 @@ Adjust use this environment to distinguish between real traffic and test traffic
 #import <CleverAdsSolutions/CleverAdsSolutions-Swift.h>
 #import "Adjust.h"
 
-@interface AppDelegate ()
-
-@end
-
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
