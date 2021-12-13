@@ -58,7 +58,7 @@ Adjust use this environment to distinguish between real traffic and test traffic
 <p>
 
 ```swift
-#import <Adjust/Adjust.h>
+#import "Adjust/Adjust.h"
 import CleverAdsSolutions
 
 UIApplicationMain
