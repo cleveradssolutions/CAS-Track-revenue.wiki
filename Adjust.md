@@ -190,3 +190,62 @@ class MyActivity implements AdCallback {
 
 </p>
 </details>
+
+<details><summary>Unity3d</summary>
+<p>
+
+Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-Unity/wiki/Impression-Level-Data) for tracking your Impression Level Data.
+
+```c#
+using CAS;
+using com.adjust.sdk;
+
+class CleverAdsSolutionsDemoScript : MonoBehaviour
+{
+    IMediationManager manager;
+    
+    void Start()  
+    {
+        manager.OnBannerAdOpening += onAdOpening;
+        manager.OnInterstitialAdOpening += onAdOpening;
+        manager.OnRewardedAdOpening += onAdOpening;
+    }
+
+    void showInterstitial()
+    {
+        manager.ShowAd( AdType.Interstitial );
+    }
+
+    void showRewarded()
+    {
+        manager.ShowAd( AdType.Interstitial );
+    } 
+
+    void showBanner()
+    {
+        manager.ShowAd( AdType.Interstitial );
+    }
+     
+    void onAdOpening(AdMetaData adMetaData)
+    {
+        // Executed when the ad is begin displayed.
+        // AdStatusHandler is information of ad impression.
+
+        AdjustEvent adjustEvent = new AdjustEvent(adMetaData.type.ToString());
+        adjustEvent.addCallbackParameter("Network", adMetaData.network.ToString());
+     
+        if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
+             adjustEvent.setRevenue(adMetaData.cpm, "USD");
+             adjustEvent.addCallbackParameter("PriceAccuracy", 
+                  adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
+        } else { 
+             adjustEvent.addCallbackParameter("PriceAccuracy", "Undisclosed");
+     }
+    
+     Adjust.trackEvent(adjustEvent);
+    }
+}
+```
+
+</p>
+</details>
