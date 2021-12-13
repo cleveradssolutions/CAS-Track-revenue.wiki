@@ -1,5 +1,5 @@
 ## Implementation
-- [Systems of mobile tracking](#systems-of-mobile-tracking)
+- [Systems of mobile tracking](#Systems-of-mobile-tracking)
   - [Adjust](#adjust)
   - [AppMetrica](#appmetrica)
   - [AppsFlyer](#appsflyer)
