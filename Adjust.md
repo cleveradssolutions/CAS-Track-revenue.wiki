@@ -240,9 +240,9 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
                   adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
         } else { 
              adjustEvent.addCallbackParameter("PriceAccuracy", "Undisclosed");
-     }
+        }
     
-     Adjust.trackEvent(adjustEvent);
+        Adjust.trackEvent(adjustEvent);
     }
 }
 ```
