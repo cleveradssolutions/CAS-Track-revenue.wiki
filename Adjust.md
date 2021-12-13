@@ -218,12 +218,12 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
 
     void showRewarded()
     {
-        manager.ShowAd( AdType.Interstitial );
+        manager.ShowAd( AdType.Rewarded );
     } 
 
     void showBanner()
     {
-        manager.ShowAd( AdType.Interstitial );
+        manager.ShowAd( AdType.Banner );
     }
      
     void onAdOpening(AdMetaData adMetaData)
