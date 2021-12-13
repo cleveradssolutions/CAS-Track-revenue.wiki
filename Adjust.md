@@ -57,41 +57,46 @@ Adjust use this environment to distinguish between real traffic and test traffic
 <details><summary>iOS</summary>
 <p>
 
-```swift
-#import "Adjust/Adjust.h"
-import CleverAdsSolutions
+```objective-c
+#import "AppDelegate.h"
+#import <CleverAdsSolutions/CleverAdsSolutions-Swift.h>
+#import "Adjust.h"
 
-UIApplicationMain
-class AppDelegate: UIResponder, UIApplicationDelegate {
-    
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Initialize CAS
-        let manager = CAS.create(managerID: "demo",
-                          enableTypes: [.banner, .interstitial, .rewarded],
-                          demoAdMode: true) { complete, error in
-            print("[CAS Sample] Mediation manager initialization: \(complete) with error: \(String(describing: error))")
-        }
+@interface AppDelegate ()
 
-        // Initialize AdjustSDK
-        let yourAppToken = "{YourAppToken}"
-        let environment = ADJEnvironmentSandbox as? String
-        let adjustConfig = ADJConfig(
-            appToken: yourAppToken,
-            environment: environment)
+@end
 
-        Adjust.appDidLaunch(adjustConfig)
+@implementation AppDelegate
 
-        return true
-    }
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    // Initialize CAS
+    CASMediationManager *manager =
+        [CAS createWithManagerID:@"demo"
+                     enableTypes:CASTypeInt.everything
+                      demoAdMode:YES
+                          onInit:^(BOOL complete, NSString *_Nullable error) {
+                              NSLog(@"[CAS Sample] Mediation manager initialization: %s with error: %@",
+                                    complete ? "true" : "false", error);
+                          }];
+
+    // Initialize Adjust
+    NSString *yourAppToken = @"{YourAppToken}";
+    NSString *environment = ADJEnvironmentSandbox;
+    ADJConfig *adjustConfig = [ADJConfig configWithAppToken:yourAppToken
+                                            environment:environment];
+
+    [Adjust appDidLaunch:adjustConfig];
+
+    return YES;
 }
 ```
 Replace `{YourAppToken}` with your app token. You can find this in your Adjust [dashboard](https://www.adjust.com).
 
 Next, you must set the `environment` to either `sandbox` or `production` mode:
 
-```java
-let environment = ADJEnvironmentSandbox as? String
-let environment = ADJEnvironmentProduction as? String
+```objective-c
+NSString *environment = ADJEnvironmentSandbox;
+NSString *environment = ADJEnvironmentProduction;
 ```
 
 > ⚠️ Important: Set the value to `ADJEnvironmentSandbox` if (and only if) you or someone else is testing your app. Make sure to set the environment to `ADJEnvironmentProduction` before you publish the app. Set it back to `ADJEnvironmentSandbox` if you start developing and testing it again.
