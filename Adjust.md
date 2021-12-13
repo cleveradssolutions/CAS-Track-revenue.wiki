@@ -106,6 +106,7 @@ Adjust use this environment to distinguish between real traffic and test traffic
 
 ```c#
 using CAS;
+using com.adjust.sdk;
 
 class CleverAdsSolutionsDemoScript : MonoBehaviour
 {
