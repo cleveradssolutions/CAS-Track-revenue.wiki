@@ -191,6 +191,75 @@ class MyActivity implements AdCallback {
 </p>
 </details>
 
+<details><summary>iOS</summary>
+<p>
+
+Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-iOS/wiki/Ad-Content-Callback) for tracking your Impression Level Data.
+
+```objective-c
+#import <Foundation/Foundation.h>
+#import <CleverAdsSolutions/CleverAdsSolutions-Swift.h>
+#import <UIKit/UIKit.h>
+#import "Adjust.h"
+
+@inteface AdExample : UIViewController<CASCallback>
+
+@property (strong, nonatomic) CASMediationManager * _Nullable manager;
+@property (strong, nonatomic) IBOutlet CASBannerView *bannerView;
+
+- (CASMediationManager * _Nullable)manager
+
+@implementation AdExample
+
+- (void) createBanner {
+   [self.bannerView setTranslatesAutoresizingMaskIntoConstraints:NO];
+   [self.bannerView setRootViewController:self];
+   [self.bannerView setDelegate:self];
+}
+
+- (void) showInterstitial {
+    [CAS.manager presentInterstitialFromRootViewController:self callback:self];
+}
+
+- (void) showRewarded {
+    [CAS.manager presentRewardedAdFromRootViewController:self callback:self]; 
+}
+
+- (void)willShownWithAd:(id<CASStatusHandler>)adStatus {
+    ADJEvent *event = [ADJEvent eventWithEventToken:[self getAdTypeName:adStatus.adType]];
+    [event addCallbackParameter:@"Network" value:adStatus.network];
+    
+    if (adStatus.priceAccuracy != CASPriceAccuracyUndisclosed) {
+        [event setRevenue:adStatus.cpm currency:@"USD"];
+        
+        if (adStatus.priceAccuracy == CASPriceAccuracyBid) {
+            [event addCallbackParameter:@"PriceAccuracy" value:@"BID"];
+        } else {
+            [event addCallbackParameter:@"PriceAccuracy" value:@"FLOOR"];
+        }
+    } else {
+        [event addCallbackParameter:@"PriceAccuracy" value:@"UNDISCLOSED"];
+    }
+}
+
+- (NSString *) getAdTypeName : (CASType)casType {
+    switch (casType) {
+        case CASTypeBanner:
+            return @"Banner";
+        case CASTypeInterstitial:
+            return @"Interstitial";
+        case CASTypeRewarded:
+            return @"Rewareded";
+        default:
+            return @"None";
+    }
+}
+
+```
+
+</p>
+</details>
+
 <details><summary>Unity3d</summary>
 <p>
 
