@@ -154,6 +154,58 @@ class MyActivity implements AdCallback {
 </p>
 </details>
 
+<details><summary>iOS</summary>
+<p>
+
+Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-iOS/wiki/Ad-Content-Callback) for tracking your Impression Level Data.
+
+```swift
+import CleverAdsSolutions
+import Foundation
+import UIKit
+import YandexMobileMetrica
+
+class AdExample : UIViewController, CASCallback {
+    let manager: CASMediationManager
+    @IBOutlet var bannerView: CASBannerView!
+    
+    func createBanner() {
+        bannerView.rootViewController = self
+        bannerView.delegate = self
+    }
+    
+    func showInterstitial() {
+        manager.presentInterstitial(fromRootViewController: self, callback: self)
+    }
+    
+    func showRewarded() {
+        manager.presentRewardedAd(fromRootViewController: self, callback: self)
+    }
+
+    func willShown(ad adStatus: CASStatusHandler) {
+        var params : [String : Any] = ["AdType": adStatus.adType.description, "Network": adStatus.network]
+        
+        if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
+            params["CPM"] = adStatus.cpm
+            
+            if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
+                params["PriceAccuracy"] = "BID"
+            } else {
+                params["PriceAccuracy"] = "FLOOR"
+            }
+        } else {
+            params["PriceAccuracy"] = "UNDISCLOSED"
+        }
+        
+        YMMYandexMetrica.reportEvent("New impression", parameters: params);
+    }
+}
+
+```
+
+</p>
+</details>
+
 <details><summary>Unity3d</summary>
 <p>
 
