@@ -225,7 +225,7 @@ Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-iOS/wiki
     [CAS.manager presentRewardedAdFromRootViewController:self callback:self]; 
 }
 
-- (void)willShownWithAd:(id<CASStatusHandler>)adStatus {
+- (void) willShownWithAd:(id<CASStatusHandler>)adStatus {
     ADJEvent *event = [ADJEvent eventWithEventToken:[self getAdTypeName:adStatus.adType]];
     [event addCallbackParameter:@"Network" value:adStatus.network];
     
