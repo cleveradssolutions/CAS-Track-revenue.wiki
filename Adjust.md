@@ -218,11 +218,11 @@ Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-iOS/wiki
 }
 
 - (void) showInterstitial {
-    [CAS.manager presentInterstitialFromRootViewController:self callback:self];
+    [_manager presentInterstitialFromRootViewController:self callback:self];
 }
 
 - (void) showRewarded {
-    [CAS.manager presentRewardedAdFromRootViewController:self callback:self]; 
+    [_manager presentRewardedAdFromRootViewController:self callback:self]; 
 }
 
 - (void) willShownWithAd:(id<CASStatusHandler>)adStatus {
