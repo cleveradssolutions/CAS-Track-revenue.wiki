@@ -27,18 +27,16 @@ public class GlobalApplication extends Application {
         //Initialize CAS
         CAS.buildManager().initialize(); 
 
-        String key = "{Your_API_key}";
-        // Creating an extended library configuration.
-        YandexMetricaConfig config = YandexMetricaConfig.newConfigBuilder({Your_API_key}).build();
-        // Initializing the AppMetrica SDK.
-        YandexMetrica.activate(getApplicationContext(), config);
-        // Automatic tracking of user activity.
-        YandexMetrica.enableActivityAutoTracking(this);
+        //Initialize AppsFlyer SDK
+        AppsFlyerLib.getInstance().init(<AF_DEV_KEY>, null, this);
+        
+        //Start AppsFlyer SDK
+        AppsFlyerLib.getInstance().start(this);
     }
 }
 ```
 
-Replace `{Your_API_key}` with your `API key`. The `API key` is a unique application identifier that is issued in the AppMetrica web interface during [app registration](https://passport.yandex.com/auth?retpath=https%3A%2F%2Fappmetrica.yandex.com%2Fapplication%2Fnew&origin=appmetrica).
+Replace `<AF_DEV_KEY>` with your `AppsFlyer dev key`. Get the [AppsFlyer dev key](https://support.appsflyer.com/hc/en-us/articles/207032066#retrieving-the-dev-key).
 
 </p>
 </details>
@@ -49,12 +47,22 @@ Replace `{Your_API_key}` with your `API key`. The `API key` is a unique applicat
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey : Any]? = nil) -> Bool
 {
-    // Initializing the AppMetrica SDK.
-    let configuration = YMMYandexMetricaConfiguration.init(apiKey: "{Your_API_key}")
-    YMMYandexMetrica.activate(with: configuration!) 
+    // Initialize CAS
+    let manager = CAS.create(managerID: "demo",
+                             enableTypes: [.banner, .interstitial, .rewarded],
+                             demoAdMode: true) { complete, error in
+               print("[CAS Sample] Mediation manager initialization: \(complete) with error: \(String(describing: error))")
+           }
+
+    // Configure AppsFlyer SDK
+    AppsFlyerLib.shared().appsFlyerDevKey = "<AF_DEV_KEY>"
+    AppsFlyerLib.shared().appleAppID = "<APPLE_APP_ID>"
+        
+    // Start AppsFlyer SDK
+    AppsFlyerLib.shared().start()
 }
 ```
-Replace `{Your_API_key}` with your `API key`. The `API key` is a unique application identifier that is issued in the AppMetrica web interface during [app registration](https://passport.yandex.com/auth?retpath=https%3A%2F%2Fappmetrica.yandex.com%2Fapplication%2Fnew&origin=appmetrica).
+Replace `<AF_DEV_KEY>` with your `AppsFlyer dev key`. Get the [AppsFlyer dev key](https://support.appsflyer.com/hc/en-us/articles/207032066#retrieving-the-dev-key). Replace `<APPLE_APP_ID>` with your `Apple App Id`.
 
 </p>
 </details>
@@ -134,19 +142,20 @@ class MyActivity implements AdCallback {
      // Executed when the ad is begin displayed.
      // AdStatusHandler is information of ad impression.
 
-     Map<String, Object> eventParameters = new HashMap<String, Object>();
-     eventParameters.put("Network", ad.getNetwork());
-     eventParameters.put("AdType", ad.getAdType().name());
-     
-     if(ad.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         eventParameters.put("CPM", ad.getCpm());
-         eventParameters.put("PriceAccuracy", 
-              ad.getPriceAccuracy() == PriceAccuracy.FLOOR ? "FLOOR" : "BID");
-     } else { 
-         eventParameters.put("PriceAccuracy", "UNDISCLOSED");
+     Map<String, Object> eventValues = new HashMap<String, Object>();
+     eventValues.put(AFInAppEventParameterName.AD_REVENUE_AD_TYPE, adStatusHandler.getAdType().name());
+     eventValues.put(AFInAppEventParameterName.AD_REVENUE_NETWORK_NAME, adStatusHandler.getNetwork());
+
+     if (adStatusHandler.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
+         eventValues.put(AFInAppEventParameterName.REVENUE, adStatusHandler.getCpm());
+         eventValues.put("PriceAccuracy",
+                 adStatusHandler.getPriceAccuracy() == PriceAccuracy.BID ? "BID" : "FLOOR");
+     } else {
+         eventValues.put("PriceAccuracy", "UNDISCLOSED");
      }
-    
-     YandexMetrica.reportEvent("New impression", eventParameters);
+
+     AppsFlyerLib.getInstance().logEvent(getApplicationContext(),
+             AFInAppEventType.AD_VIEW, eventValues);
   }
 }
 ```
@@ -160,11 +169,6 @@ class MyActivity implements AdCallback {
 Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-iOS/wiki/Ad-Content-Callback) for tracking your Impression Level Data.
 
 ```swift
-import CleverAdsSolutions
-import Foundation
-import UIKit
-import YandexMobileMetrica
-
 class AdExample : UIViewController, CASCallback {
     let manager: CASMediationManager
     @IBOutlet var bannerView: CASBannerView!
@@ -183,10 +187,10 @@ class AdExample : UIViewController, CASCallback {
     }
 
     func willShown(ad adStatus: CASStatusHandler) {
-        var params : [String : Any] = ["AdType": adStatus.adType.description, "Network": adStatus.network]
+        var params : [String : Any] = [AFEventParamAdRevenueAdType: adStatus.adType.description, AFEventParamAdRevenueNetworkName: adStatus.network]
         
         if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            params["CPM"] = adStatus.cpm
+            params[AFEventParamRevenue] = adStatus.cpm
             
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
@@ -197,7 +201,7 @@ class AdExample : UIViewController, CASCallback {
             params["PriceAccuracy"] = "UNDISCLOSED"
         }
         
-        YMMYandexMetrica.reportEvent("New impression", parameters: params);
+        AppsFlyerLib.shared().logEvent(AFEventAdView, withValues: params)
     }
 }
 
