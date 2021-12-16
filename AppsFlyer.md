@@ -260,7 +260,6 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
     {
         // Executed when the ad is begin displayed.
         // AdStatusHandler is information of ad impression.
-        var metrica = AppMetrica.Instance;
         Dictionary<string, string> impressionData = new Dictionary<string, string>();
         
         impressionData.add(AFInAppEventParameterName.AD_REVENUE_NETWORK_NAME, adMetaData.network.ToString());
