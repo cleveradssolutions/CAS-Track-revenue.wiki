@@ -253,7 +253,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
              impressionData.add("PriceAccuracy", 
                   adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
         } else { 
-             aimpressionData.add("PriceAccuracy", "Undisclosed");
+             impressionData.add("PriceAccuracy", "Undisclosed");
         }
     
         metrica.ReportEvent("New impression", impressionData);
