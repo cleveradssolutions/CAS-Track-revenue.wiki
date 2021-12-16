@@ -49,6 +49,13 @@ Replace `{Your_API_key}` with your `API key`. The `API key` is a unique applicat
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey : Any]? = nil) -> Bool
 {
+    // Initialize CAS
+    let manager = CAS.create(managerID: "demo",
+                             enableTypes: [.banner, .interstitial, .rewarded],
+                             demoAdMode: true) { complete, error in
+               print("[CAS Sample] Mediation manager initialization: \(complete) with error: \(String(describing: error))")
+           }
+
     // Initializing the AppMetrica SDK.
     let configuration = YMMYandexMetricaConfiguration.init(apiKey: "{Your_API_key}")
     YMMYandexMetrica.activate(with: configuration!) 
