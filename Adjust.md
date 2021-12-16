@@ -19,9 +19,6 @@ The integration of Adjust SDK into your application is presented in the official
 <p>
 
 ```java
-import com.adjust.sdk.Adjust;
-import com.adjust.sdk.AdjustConfig;
-
 public class GlobalApplication extends Application {
     @Override
     public void onCreate() {
@@ -58,10 +55,6 @@ Adjust use this environment to distinguish between real traffic and test traffic
 <p>
 
 ```objective-c
-#import "AppDelegate.h"
-#import <CleverAdsSolutions/CleverAdsSolutions-Swift.h>
-#import "Adjust.h"
-
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
@@ -106,9 +99,6 @@ Adjust use this environment to distinguish between real traffic and test traffic
 <p>
 
 ```c#
-using CAS;
-using com.adjust.sdk;
-
 class CleverAdsSolutionsDemoScript : MonoBehaviour
 {
     IMediationManager manager;
@@ -130,7 +120,7 @@ Replace `{YourAppToken}` with your app token. You can find this in your Adjust [
 
 Next, you must set the `environment` to either `sandbox` or `production` mode:
 
-```java
+```c#
 AdjustEnvironment environment = AdjustEnvironment.Sandbox;
 AdjustEnvironment environment = AdjustEnvironment.Production;
 ```
@@ -197,11 +187,6 @@ class MyActivity implements AdCallback {
 Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-iOS/wiki/Ad-Content-Callback) for tracking your Impression Level Data.
 
 ```objective-c
-#import <Foundation/Foundation.h>
-#import <CleverAdsSolutions/CleverAdsSolutions-Swift.h>
-#import <UIKit/UIKit.h>
-#import "Adjust.h"
-
 @inteface AdExample : UIViewController<CASCallback>
 
 @property (strong, nonatomic) CASMediationManager * _Nullable manager;
@@ -266,9 +251,6 @@ Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-iOS/wiki
 Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-Unity/wiki/Impression-Level-Data) for tracking your Impression Level Data.
 
 ```c#
-using CAS;
-using com.adjust.sdk;
-
 class CleverAdsSolutionsDemoScript : MonoBehaviour
 {
     IMediationManager manager;
