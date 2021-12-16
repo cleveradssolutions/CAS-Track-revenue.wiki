@@ -71,43 +71,57 @@ Replace `<AF_DEV_KEY>` with your `AppsFlyer dev key`. Get the [AppsFlyer dev key
 <p>
 
 #### Initialize CAS SDK
-```c#
-using CAS;
 
-class CleverAdsSolutionsDemoScript : MonoBehaviour
+```c#
+class CleverAdsSolutionsDemoScript : MonoBehaviour, IAppsFlyerConversionData
 {
     IMediationManager manager;
+    void Awake() 
+    {
+        DontDestroyOnLoad(this);
+    }   
+ 
     void Start()
     {
         // Initialize CAS
         manager = builder.Initialize();
+  
+        // Initialize AppsFlyer SDK 
+        AppsFlyer.initSDK("devkey", "appID", this);
+     
+        // Start AppsFlyer SDK
+        AppsFlyer.startSDK();
+    }
+
+    public void onConversionDataSuccess(string conversionData)
+    {
+        AppsFlyer.AFLog("onConversionDataSuccess", conversionData);
+        Dictionary<string, object> conversionDataDictionary = AppsFlyer.CallbackStringToDictionary(conversionData);
+        // add deferred deeplink logic here
+    }
+
+    public void onConversionDataFail(string error)
+    {
+        AppsFlyer.AFLog("onConversionDataFail", error);
+    }
+
+    public void onAppOpenAttribution(string attributionData)
+    {
+        AppsFlyer.AFLog("onAppOpenAttribution", attributionData);
+        Dictionary<string, object> attributionDataDictionary = AppsFlyer.CallbackStringToDictionary(attributionData);
+        // add direct deeplink logic here
+    }
+
+    public void onAppOpenAttributionFailure(string error)
+    {
+        AppsFlyer.AFLog("onAppOpenAttributionFailure", error);
     }
 }
 ```
 
-#### Add AppMetrica prefab on the scene
+> ⚠️ Important: Make sure not to call destroy on the game object.
 
-![](https://yastatic.net/doccenter/images/tech2.yandex.ru/en/appmetrica/doc/freeze/Pmx4PmDfj9_ouHVJuzu1UMPDU8w.png)
-
-Open the `Assets/AppMetrica` folder and drag the prefab `AppMetrica` to the project's main stage. 
-
-If the plugin is integrated this way, the `AppMetrica` script on the added prefab automatically initializes the `AppMetrica SDK` and configures tracking of sessions and errors.
-
-> ⚠️ The added `AppMetrica prefab` is a singleton. It isn't deleted when switching to a new Unity stage, and it deletes other objects that the AppMetrica script is installed on.
-
-#### Configure the AppMetrica plugin
-
-In the `Inspector` panel specify the settings for the prefab added to the scene:
-
-![](https://yastatic.net/doccenter/images/tech2.yandex.ru/en/appmetrica/doc/freeze/pErlHBNUnWKgK7u491ljOh0lUCo.png)
-
-`API key` — The unique application identifier that is issued in the AppMetrica web interface during [app registration](https://passport.yandex.com/auth?retpath=https%3A%2F%2Fappmetrica.yandex.com%2Fapplication%2Fnew&origin=appmetrica).    
-`Exceptions Reporting` — Enable or disable sending errors.    
-`Session Timeout Sec` — The timeout for ending the session if the app is inactive.    
-`Location Tracking` — Enable or disable transmitting location data.    
-`Logs` — Enable or disable logging the library's activity.    
-`Handle First Activation As Update` — Enable or disable the ability to confirm that the first launch of an app with the AppMetrica Plugin is an app update, and not an install.     
-`StatisticsSending` — Enable or disable sending statistics.     
+Replace `devkey` with your `AppsFlyer dev key`. Get the [AppsFlyer dev key](https://support.appsflyer.com/hc/en-us/articles/207032066#retrieving-the-dev-key). Replace `appID` with your `Application Id`.
 
 </p>
 </details>
@@ -216,9 +230,6 @@ class AdExample : UIViewController, CASCallback {
 Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-Unity/wiki/Impression-Level-Data) for tracking your Impression Level Data.
 
 ```c#
-using CAS;
-using System.Collections.Generic;
-
 class CleverAdsSolutionsDemoScript : MonoBehaviour
 {
     IMediationManager manager;
@@ -252,18 +263,18 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         var metrica = AppMetrica.Instance;
         Dictionary<string, string> impressionData = new Dictionary<string, string>();
         
-        impressionData.add("Network", adMetaData.network.ToString());
-        impressionData.add("AdType", ad.getAdType().name());
+        impressionData.add(AFInAppEventParameterName.AD_REVENUE_NETWORK_NAME, adMetaData.network.ToString());
+        impressionData.add(AFInAppEventParameterName.AD_REVENUE_AD_TYPE, ad.getAdType().name());
 
         if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
-             impressionData.add("CPM", adMetaData.cpm);
+             impressionData.add(AFInAppEventParameterName.REVENUE, adMetaData.cpm);
              impressionData.add("PriceAccuracy", 
                   adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
         } else { 
-             aimpressionData.add("PriceAccuracy", "Undisclosed");
+             impressionData.add("PriceAccuracy", "Undisclosed");
         }
     
-        metrica.ReportEvent("New impression", impressionData);
+        AppsFlyer.sendEvent(AFInAppEventType.AD_VIEW, impressionData);
     }
 }
 ```
