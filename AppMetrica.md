@@ -64,8 +64,6 @@ Replace `{Your_API_key}` with your `API key`. The `API key` is a unique applicat
 
 #### Initialize CAS SDK
 ```c#
-using CAS;
-
 class CleverAdsSolutionsDemoScript : MonoBehaviour
 {
     IMediationManager manager;
@@ -160,11 +158,6 @@ class MyActivity implements AdCallback {
 Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-iOS/wiki/Ad-Content-Callback) for tracking your Impression Level Data.
 
 ```swift
-import CleverAdsSolutions
-import Foundation
-import UIKit
-import YandexMobileMetrica
-
 class AdExample : UIViewController, CASCallback {
     let manager: CASMediationManager
     @IBOutlet var bannerView: CASBannerView!
@@ -212,9 +205,6 @@ class AdExample : UIViewController, CASCallback {
 Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-Unity/wiki/Impression-Level-Data) for tracking your Impression Level Data.
 
 ```c#
-using CAS;
-using System.Collections.Generic;
-
 class CleverAdsSolutionsDemoScript : MonoBehaviour
 {
     IMediationManager manager;
