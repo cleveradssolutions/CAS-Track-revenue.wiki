@@ -245,15 +245,15 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         var metrica = AppMetrica.Instance;
         Dictionary<string, string> impressionData = new Dictionary<string, string>();
         
-        impressionData.add("Network", adMetaData.network.ToString());
-        impressionData.add("AdType", ad.getAdType().name());
+        impressionData.Add("Network", adMetaData.network.ToString());
+        impressionData.Add( "AdType", adMetaData.type.ToString());
 
         if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
-             impressionData.add("CPM", adMetaData.cpm);
-             impressionData.add("PriceAccuracy", 
+            impressionData.Add( "CPM", adMetaData.cpm.ToString() );
+             impressionData.Add( "PriceAccuracy", 
                   adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
         } else { 
-             impressionData.add("PriceAccuracy", "Undisclosed");
+             impressionData.Add( "PriceAccuracy", "Undisclosed");
         }
     
         metrica.ReportEvent("New impression", impressionData);
