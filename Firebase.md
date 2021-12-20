@@ -243,19 +243,28 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         // AdStatusHandler is information of ad impression.
         List<Firebase.Analytics.Parameter> firebaseParams = new List<Firebase.Analytics.Parameter>();
 
-        firebaseParams.Add( new Firebase.Analytics.Parameter( Firebase.Analytics.FirebaseAnalytics.ParameterAdFormat, 
+        firebaseParams.Add( new Firebase.Analytics.Parameter( 
+            Firebase.Analytics.FirebaseAnalytics.ParameterAdFormat, 
             adMetaData.type.ToString() ) );
-        firebaseParams.Add( new Firebase.Analytics.Parameter( Firebase.Analytics.FirebaseAnalytics.ParameterAdSource, 
+        firebaseParams.Add( new Firebase.Analytics.Parameter( 
+            Firebase.Analytics.FirebaseAnalytics.ParameterAdSource, 
             adMetaData.network.ToString() ));
-        firebaseParams.Add( new Firebase.Analytics.Parameter( Firebase.Analytics.FirebaseAnalytics.ParameterCurrency, "USD" ));
+        firebaseParams.Add( new Firebase.Analytics.Parameter( 
+            Firebase.Analytics.FirebaseAnalytics.ParameterCurrency, 
+            "USD" ));
 
         if ( adMetaData.priceAccuracy != PriceAccuracy.Undisclosed )
-            firebaseParams.Add( new Firebase.Analytics.Parameter( Firebase.Analytics.FirebaseAnalytics.ParameterValue, 
+            firebaseParams.Add( new Firebase.Analytics.Parameter( 
+                 Firebase.Analytics.FirebaseAnalytics.ParameterValue, 
                  adMetaData.cpm.ToString() ) );
 
-        firebaseParams.Add( new Firebase.Analytics.Parameter( "PriceAccuracy", adMetaData.priceAccuracy.ToString() ) );
+        firebaseParams.Add( new Firebase.Analytics.Parameter( 
+            "PriceAccuracy", 
+            adMetaData.priceAccuracy.ToString() ) );
 
-        Firebase.Analytics.FirebaseAnalytics.LogEvent( Firebase.Analytics.FirebaseAnalytics.EventAdImpression, firebaseParams.ToArray() );
+        Firebase.Analytics.FirebaseAnalytics.LogEvent( 
+            Firebase.Analytics.FirebaseAnalytics.EventAdImpression, 
+            firebaseParams.ToArray() );
     }
 }
 ```
