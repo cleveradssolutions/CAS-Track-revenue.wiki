@@ -119,10 +119,38 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
 <details><summary>Unity3d</summary>
 <p>
 
-#### Initialize CAS SDK
+#### Configure App
+
+Add the Branch prefab asset to the first scene of your Unity project
+
+![](https://help.branch.io/images/pages/apps/unity-settings.png)
+
+> Do not forget to click on the Update iOS Wrapper and the Update Android Manifest buttons once you are done.
+
+- `Simulate Fresh Installs` - This checkbox enables debug mode. This allows you to simulate fresh every time you uninstall and reinstall the app. Please make sure to uncheck this box before releasing your app.
+
+- `Test Mode` - This checkbox picks the test key from your Branch prefab. If this box is unchecked, by default, your live Branch key is used.
+
+- `Test Branch Key` - This is the test Branch key found on the [App Settings page](https://dashboard.branch.io/account-settings/app) of your Test Branch app.
+
+- `Test Branch URI` - This is the test URI scheme that you have set for your app on the [Link Settings page](https://dashboard.branch.io/link-settings) for your Test Branch app.
+
+- `Test Android Path Prefix` - This field is only applicable if you are on the bnc.lt domain of your Test Branch app. You can find it underneath the field labeled SHA256 Cert Fingerprints on the [Link Settings page](https://dashboard.branch.io/link-settings) once you’ve enabled App Links. It will look something like this: /WSuf (the initial / character should be included).
+
+- `Test App Links` - This field is applicable if you want to enable `APPLINKS` and `UNIVERSAL LINKS` for your domain. Please make sure to add the correct domain found on the bottom of the [Link Settings page](https://dashboard.branch.io/link-settings) of your Test Branch app. Add the -alternate domain to have your Branch links deeplink from your [Deepviews](https://help.branch.io/using-branch/docs/deepviews) and [Journeys](https://help.branch.io/using-branch/docs/journeys-overview). If you are not using a app.links domain please contact Branch [support team](https://help.branch.io/using-branch/page/submit-a-ticket).
+
+- `Live Branch Key` - This is the Live Branch key found on the [App Settings page](https://dashboard.branch.io/account-settings/app) of your Live Branch app.
+
+- `Live Branch URI` - This is the Live URI scheme that you have set for your app on the [Link Settings page](https://dashboard.branch.io/link-settings) for your Live Branch app.
+
+- `Live Android Path Prefix` - This field is only applicable if you are on the bnc.lt domain of your Live Branch app. You can find it underneath the field labeled SHA256 Cert Fingerprints on the [Link Settings page](https://dashboard.branch.io/link-settings) once you’ve enabled App Links. It will look something like this: /WSuf (the initial / character should be included).
+
+- `Live App Links` - This field is applicable if you want to enable `APPLINKS` and `UNIVERSAL LINKS` for your domain. Please make sure to add the correct domain found on the bottom of the [Link Settings page](https://dashboard.branch.io/link-settings) of your Live Branch app. Add the -alternate domain to have your Branch links deeplink from your [Deepviews](https://help.branch.io/using-branch/docs/deepviews) and [Journeys](https://help.branch.io/using-branch/docs/journeys-overview). If you are not using a app.links domain please contact Branch [support team](https://help.branch.io/using-branch/page/submit-a-ticket).
+
+#### Initialize Branch SDK
 
 ```c#
-class CleverAdsSolutionsDemoScript : MonoBehaviour, IAppsFlyerConversionData
+class CleverAdsSolutionsDemoScript : MonoBehaviour
 {
     IMediationManager manager;
     void Awake() 
@@ -135,42 +163,24 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour, IAppsFlyerConversionData
         // Initialize CAS
         manager = builder.Initialize();
   
-        // Initialize AppsFlyer SDK 
-        AppsFlyer.initSDK("devkey", "appID", this);
-     
-        // Start AppsFlyer SDK
-        AppsFlyer.startSDK();
+        // Initialize Branch SDK 
+        Branch.initSession(CallbackWithBranchUniversalObject);
     }
 
-    public void onConversionDataSuccess(string conversionData)
-    {
-        AppsFlyer.AFLog("onConversionDataSuccess", conversionData);
-        Dictionary<string, object> conversionDataDictionary = AppsFlyer.CallbackStringToDictionary(conversionData);
-        // add deferred deeplink logic here
-    }
-
-    public void onConversionDataFail(string error)
-    {
-        AppsFlyer.AFLog("onConversionDataFail", error);
-    }
-
-    public void onAppOpenAttribution(string attributionData)
-    {
-        AppsFlyer.AFLog("onAppOpenAttribution", attributionData);
-        Dictionary<string, object> attributionDataDictionary = AppsFlyer.CallbackStringToDictionary(attributionData);
-        // add direct deeplink logic here
-    }
-
-    public void onAppOpenAttributionFailure(string error)
-    {
-        AppsFlyer.AFLog("onAppOpenAttributionFailure", error);
+    void CallbackWithBranchUniversalObject(BranchUniversalObject buo,
+                                              BranchLinkProperties linkProps,
+                                                string error) {
+        if (error != null) {
+            System.Console.WriteLine("Error : "
+                                    + error);
+        } else if (linkProps.controlParams.Count > 0) {
+            System.Console.WriteLine("Deeplink params : "
+                                    + buo.ToJsonString()
+                                    + linkProps.ToJsonString());
+        }
     }
 }
 ```
-
-> ⚠️ Important: Make sure not to call destroy on the game object.
-
-Replace `devkey` with your `AppsFlyer dev key`. Get the [AppsFlyer dev key](https://support.appsflyer.com/hc/en-us/articles/207032066#retrieving-the-dev-key). Replace `appID` with your `Application Id`.
 
 </p>
 </details>
