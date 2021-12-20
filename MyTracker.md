@@ -51,12 +51,12 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
                print("[CAS Sample] Mediation manager initialization: \(complete) with error: \(String(describing: error))")
            }
 
-    // Initialize Kochava SDK
-    KVATracker.shared.start(withAppGUIDString: "_YOUR_APP_GUID_")
+    // Initialize MyTracker SDK
+    MRMyTracker.setupTracker(SDK_KEY)
 }
 ```
 
-Replace `_YOUR_APP_GUID_` with your App GUID. You can find this in your Kochava [dashboard](https://go.kochava.com/session).
+Replace `SDK_KEY` with your SDK Key. You can find this in your myTarget [dashboard](https://tracker.my.com).
 
 </p>
 </details>
@@ -151,17 +151,11 @@ class AdExample : UIViewController, CASCallback {
     }
 
     func willShown(ad adStatus: CASStatusHandler) {
-        let event = KVAEvent(type: .adView)
-        
-        event.adTypeString = adStatus.adType.description
-        event.adNetworkNameString = adStatus.network
-        event.currencyString = "USD"
-        
-        var params : [String : String]
-        
+        var params : [String : String] = ["AdType": adStatus.adType.description, "Network": adStatus.network]
+                
         if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            event.priceDoubleNumber = NSNumber(value: adStatus.cpm)
-            
+            params["CPM"] = String(adStatus.cpm)
+                    
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
             } else {
@@ -170,10 +164,8 @@ class AdExample : UIViewController, CASCallback {
         } else {
             params["PriceAccuracy"] = "UNDISCLOSED"
         }
-        
-        event.infoDictionary = params
-        
-        event.send()
+             
+        MRMyTracker.trackEvent(withName: "New impression", eventParams: params)
     }
 }
 
