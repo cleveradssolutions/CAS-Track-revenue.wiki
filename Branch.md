@@ -121,6 +121,22 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
 
 #### Configure App
 
+#### Initialize CAS SDK
+
+```c#
+class CleverAdsSolutionsDemoScript : MonoBehaviour
+{
+    IMediationManager manager;
+    void Start()
+    {
+        // Initialize CAS
+        manager = builder.Initialize();
+    }
+}
+```
+
+#### Initialize Branch SDK
+
 Add the Branch prefab asset to the first scene of your Unity project
 
 ![](https://help.branch.io/images/pages/apps/unity-settings.png)
