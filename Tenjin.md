@@ -56,13 +56,9 @@ Replace `API_KEY` with your API Key. You can find this in your Tenjin [dashboard
                                     complete ? "true" : "false", error);
                           }];
 
-    // Initialize Adjust
-    NSString *yourAppToken = @"{YourAppToken}";
-    NSString *environment = ADJEnvironmentSandbox;
-    ADJConfig *adjustConfig = [ADJConfig configWithAppToken:yourAppToken
-                                            environment:environment];
-
-    [Adjust appDidLaunch:adjustConfig];
+    // Initialize Tenjin
+    [TenjinSDK init:@"<API_KEY>"];
+    [TenjinSDK connect];
 
     return YES;
 }
