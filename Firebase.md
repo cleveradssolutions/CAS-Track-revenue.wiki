@@ -70,8 +70,6 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 <details><summary>Unity3d</summary>
 <p>
 
-#### Initialize Firebase SDK
-
 ```c#
 class CleverAdsSolutionsDemoScript : MonoBehaviour
 {
