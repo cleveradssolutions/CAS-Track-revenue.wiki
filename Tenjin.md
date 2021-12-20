@@ -98,22 +98,22 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
 
         #if UNITY_IOS
 
-         // Registers SKAdNetwork app for attribution
-         instance.RegisterAppForAdNetworkAttribution();
+        // Registers SKAdNetwork app for attribution
+        instance.RegisterAppForAdNetworkAttribution();
 
-         // Sends install/open event to Tenjin
-         instance.Connect();
+        // Sends install/open event to Tenjin
+        instance.Connect();
 
-         // Sets SKAdNetwork Conversion Value
-         // You will need to use a value between 0-63 for <YOUR 6 bit value>
-         instance.UpdateConversionValue(<your 6 bit value>);
+        // Sets SKAdNetwork Conversion Value
+        // You will need to use a value between 0-63 for <YOUR 6 bit value>
+        instance.UpdateConversionValue(<your 6 bit value>);
 
-         #elif UNITY_ANDROID
+        #elif UNITY_ANDROID
 
-         // Sends install/open event to Tenjin
-         instance.Connect();
+        // Sends install/open event to Tenjin
+        instance.Connect();
 
-         #endif
+        #endif
     }
 }
 ```
