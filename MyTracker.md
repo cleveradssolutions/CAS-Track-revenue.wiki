@@ -224,18 +224,20 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
     {
         // Executed when the ad is begin displayed.
         // AdStatusHandler is information of ad impression.
-        Kochava.Event adEvent = new Kochava.Event( Kochava.EventType.AdView );
+        Dictionary<string, string> impressionData = new Dictionary<string, string>();
+        
+        impressionData.Add("Network", adMetaData.network.ToString());
+        impressionData.Add( "AdType", adMetaData.type.ToString());
 
-        adEvent.adType = adMetaData.type.ToString();
-        adEvent.adNetworkName = adMetaData.network.ToString();
-        adEvent.currency = "USD";
+        if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
+            impressionData.Add( "CPM", adMetaData.cpm.ToString() );
+             impressionData.Add( "PriceAccuracy", 
+                  adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
+        } else { 
+             impressionData.Add( "PriceAccuracy", "Undisclosed");
+        }
 
-        if ( adMetaData.priceAccuracy != PriceAccuracy.Undisclosed )
-            adEvent.price = adMetaData.cpm;
-
-        adEvent.SetCustomValue( "PriceAccuracy", adMetaData.priceAccuracy.ToString() );
-
-        Kochava.Tracker.SendEvent( adEvent );
+        MyTracker.TrackEvent( "New impression", impressionData );
     }
 }
 ```
