@@ -73,7 +73,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 #### Initialize Firebase SDK
 
 ```c#
-class CleverAdsSolutionsDemoScript : MonoBehaviour, IAppsFlyerConversionData
+class CleverAdsSolutionsDemoScript : MonoBehaviour
 {
     IMediationManager manager;
  
@@ -82,42 +82,23 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour, IAppsFlyerConversionData
         // Initialize CAS
         manager = builder.Initialize();
   
-        // Initialize AppsFlyer SDK 
-        AppsFlyer.initSDK("devkey", "appID", this);
-     
-        // Start AppsFlyer SDK
-        AppsFlyer.startSDK();
-    }
-
-    public void onConversionDataSuccess(string conversionData)
-    {
-        AppsFlyer.AFLog("onConversionDataSuccess", conversionData);
-        Dictionary<string, object> conversionDataDictionary = AppsFlyer.CallbackStringToDictionary(conversionData);
-        // add deferred deeplink logic here
-    }
-
-    public void onConversionDataFail(string error)
-    {
-        AppsFlyer.AFLog("onConversionDataFail", error);
-    }
-
-    public void onAppOpenAttribution(string attributionData)
-    {
-        AppsFlyer.AFLog("onAppOpenAttribution", attributionData);
-        Dictionary<string, object> attributionDataDictionary = AppsFlyer.CallbackStringToDictionary(attributionData);
-        // add direct deeplink logic here
-    }
-
-    public void onAppOpenAttributionFailure(string error)
-    {
-        AppsFlyer.AFLog("onAppOpenAttributionFailure", error);
+        // Initialize Firebase SDK 
+        Firebase.FirebaseApp.CheckAndFixDependenciesAsync().ContinueWith(task => {
+            var dependencyStatus = task.Result;
+            if (dependencyStatus == Firebase.DependencyStatus.Available) {
+                // Create and hold a reference to your FirebaseApp,
+                // where app is a Firebase.FirebaseApp property of your application class.
+                app = Firebase.FirebaseApp.DefaultInstance;
+                // Set a flag here to indicate whether Firebase is ready to use by your app.
+            } else {
+                UnityEngine.Debug.LogError(System.String.Format(
+                     "Could not resolve all Firebase dependencies: {0}", dependencyStatus));
+                // Firebase Unity SDK is not safe to use here.
+            }
+        });
     }
 }
 ```
-
-> ⚠️ Important: Make sure not to call destroy on the game object.
-
-Replace `devkey` with your `AppsFlyer dev key`. Get the [AppsFlyer dev key](https://support.appsflyer.com/hc/en-us/articles/207032066#retrieving-the-dev-key). Replace `appID` with your `Application Id`.
 
 </p>
 </details>
@@ -198,10 +179,13 @@ class AdExample : UIViewController, CASCallback {
     }
 
     func willShown(ad adStatus: CASStatusHandler) {
-        var params : [String : Any] = [AFEventParamAdRevenueAdType: adStatus.adType.description, AFEventParamAdRevenueNetworkName: adStatus.network]
+        var params : [String : String] = [AnalyticsParameterAdFormat : adStatus.adType.description,
+                                          AnalyticsParameterAdSource : adStatus.network,
+                                          AnalyticsParameterCurrency : "USD"]
+        
         
         if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            params[AFEventParamRevenue] = adStatus.cpm
+            params[AnalyticsParameterValue] = String(format: "%f", adStatus.cpm)
             
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
@@ -212,7 +196,7 @@ class AdExample : UIViewController, CASCallback {
             params["PriceAccuracy"] = "UNDISCLOSED"
         }
         
-        AppsFlyerLib.shared().logEvent(AFEventAdView, withValues: params)
+        Analytics.logEvent(AnalyticsEventAdImpression, parameters: params)
     }
 }
 
@@ -257,20 +241,21 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
     {
         // Executed when the ad is begin displayed.
         // AdStatusHandler is information of ad impression.
-        Dictionary<string, string> impressionData = new Dictionary<string, string>();
-        
-        impressionData.add(AFInAppEventParameterName.AD_REVENUE_NETWORK_NAME, adMetaData.network.ToString());
-        impressionData.add(AFInAppEventParameterName.AD_REVENUE_AD_TYPE, ad.getAdType().name());
+        List<Firebase.Analytics.Parameter> firebaseParams = new List<Firebase.Analytics.Parameter>();
 
-        if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
-             impressionData.add(AFInAppEventParameterName.REVENUE, adMetaData.cpm);
-             impressionData.add("PriceAccuracy", 
-                  adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
-        } else { 
-             impressionData.add("PriceAccuracy", "Undisclosed");
-        }
-    
-        AppsFlyer.sendEvent(AFInAppEventType.AD_VIEW, impressionData);
+        firebaseParams.Add( new Firebase.Analytics.Parameter( Firebase.Analytics.FirebaseAnalytics.ParameterAdFormat, 
+            adMetaData.type.ToString() ) );
+        firebaseParams.Add( new Firebase.Analytics.Parameter( Firebase.Analytics.FirebaseAnalytics.ParameterAdSource, 
+            adMetaData.network.ToString() ));
+        firebaseParams.Add( new Firebase.Analytics.Parameter( Firebase.Analytics.FirebaseAnalytics.ParameterCurrency, "USD" ));
+
+        if ( adMetaData.priceAccuracy != PriceAccuracy.Undisclosed )
+            firebaseParams.Add( new Firebase.Analytics.Parameter( Firebase.Analytics.FirebaseAnalytics.ParameterValue, 
+                 adMetaData.cpm.ToString() ) );
+
+        firebaseParams.Add( new Firebase.Analytics.Parameter( "PriceAccuracy", adMetaData.priceAccuracy.ToString() ) );
+
+        Firebase.Analytics.FirebaseAnalytics.LogEvent( Firebase.Analytics.FirebaseAnalytics.EventAdImpression, firebaseParams.ToArray() );
     }
 }
 ```
