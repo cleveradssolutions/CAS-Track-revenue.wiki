@@ -255,23 +255,17 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
     {
         // Executed when the ad is begin displayed.
         // AdStatusHandler is information of ad impression.
-        Dictionary<string, string> impressionData = new Dictionary<string, string>();
-        
-        impressionData.Add("Network", adMetaData.network.ToString());
-        impressionData.Add( "AdType", adMetaData.type.ToString());
+        if (adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
+            var tenjin = Tenjin.getInstance( "<API_KEY>" );
+            tenjin.Connect();
 
-        if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
-            impressionData.Add( "CPM", adMetaData.cpm.ToString() );
-            impressionData.Add( "PriceAccuracy", 
-                 adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
-        } else { 
-             impressionData.Add( "PriceAccuracy", "Undisclosed");
+            tenjin.SendEvent( "New impression", adMetaData.cpm.ToString() );
         }
-
-        MyTracker.TrackEvent( "New impression", impressionData );
     }
 }
 ```
+
+Replace `API_KEY` with your API Key. You can find this in your Tenjin [dashboard](https://www.tenjin.com).
 
 </p>
 </details>
