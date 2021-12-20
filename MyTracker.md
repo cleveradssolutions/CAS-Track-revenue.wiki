@@ -61,7 +61,7 @@ Replace `SDK_KEY` with your SDK Key. You can find this in your myTarget [dashboa
 </p>
 </details>
 
-<<details><summary>Unity3d</summary>
+<details><summary>Unity3d</summary>
 <p>
 
 ```c#
