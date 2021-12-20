@@ -61,16 +61,30 @@ Replace `SDK_KEY` with your SDK Key. You can find this in your myTarget [dashboa
 </p>
 </details>
 
-<details><summary>Unity3d</summary>
+<<details><summary>Unity3d</summary>
 <p>
 
-We recommend placing the Kochava Configuration Prefab in your launch scene, although this can be done elsewhere if needed. Starting the tracker as early as possible will provide more accurate session reporting and help to ensure the tracker has been started before using it. Keep in mind the tracker can only be configured and started once per launch.
+```c#
+class CleverAdsSolutionsDemoScript : MonoBehaviour
+{
+    IMediationManager manager;
+    void Start()
+    {
+        // Initialize CAS
+        manager = builder.Initialize();
 
-![](https://s34036.pcdn.co/wp-content/uploads/2019/06/UnitySDKIntegration_BasicConfiguration_20190625.gif)
+        // Initialize MyTracker SDK
+        #if UNITY_IOS
+            MyTracker.Init("SDK_KEY_IOS");
+        #elif UNITY_ANDROID
+            MyTracker.Init("SDK_KEY_ANDROID");
+        #endif
+    }
+}
+```
 
-This string should be set to your `Kochava App GUID`, which can be found in your Edit App page within the Kochava [dashboard](https://go.kochava.com/session). This value is always required (unless a Partner Name is set).
+Replace `SDK_KEY_ANDROID` with your Android SDK Key and `SDK_KEY_IOS` with your iOS SDK Key You can find them in your myTarget [dashboard](https://tracker.my.com).
 
-An individual Kochava App should be created for each published platform and its App GUID placed in its appropriate spot in the inspector. The `Unity Editor App GUID` will be used within the Editor and for any platform that a specific App GUID was not specified.
 </p>
 </details>
 
