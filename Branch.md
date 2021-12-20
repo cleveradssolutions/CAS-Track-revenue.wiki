@@ -362,6 +362,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
             branchEvent.SetRevenue( (float)adMetaData.cpm );
 
         branchEvent.AddCustomData( "PriceAccuracy", adMetaData.priceAccuracy.ToString() );
+        Branch.sendEvent(branchEvent);
     }
 }
 ```
