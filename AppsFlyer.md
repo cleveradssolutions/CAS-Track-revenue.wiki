@@ -70,7 +70,7 @@ Replace `<AF_DEV_KEY>` with your `AppsFlyer dev key`. Get the [AppsFlyer dev key
 <details><summary>Unity3d</summary>
 <p>
 
-#### Initialize CAS SDK
+#### Initialize AppsFlyer SDK
 
 ```c#
 class CleverAdsSolutionsDemoScript : MonoBehaviour, IAppsFlyerConversionData
