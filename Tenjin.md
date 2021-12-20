@@ -81,17 +81,44 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         // Initialize CAS
         manager = builder.Initialize();
 
-        // Initialize MyTracker SDK
+        // Initialize Tenjin SDK
+        TenjinConnect();
+    }
+
+    void OnApplicationPause(bool pauseStatus) 
+    {
+        if (!pauseStatus) {
+            TenjinConnect();
+        } 
+    }
+
+    void TenjinConnect() 
+    {
+        BaseTenjin instance = Tenjin.getInstance("API_KEY");
+
         #if UNITY_IOS
-            MyTracker.Init("SDK_KEY_IOS");
-        #elif UNITY_ANDROID
-            MyTracker.Init("SDK_KEY_ANDROID");
-        #endif
+
+         // Registers SKAdNetwork app for attribution
+         instance.RegisterAppForAdNetworkAttribution();
+
+         // Sends install/open event to Tenjin
+         instance.Connect();
+
+         // Sets SKAdNetwork Conversion Value
+         // You will need to use a value between 0-63 for <YOUR 6 bit value>
+         instance.UpdateConversionValue(<your 6 bit value>);
+
+         #elif UNITY_ANDROID
+
+         // Sends install/open event to Tenjin
+         instance.Connect();
+
+         #endif
     }
 }
 ```
 
-Replace `SDK_KEY_ANDROID` with your Android SDK Key and `SDK_KEY_IOS` with your iOS SDK Key You can find them in your myTarget [dashboard](https://tracker.my.com).
+Replace `API_KEY` with your API Key. You can find this in your Tenjin [dashboard](https://www.tenjin.com).
 
 </p>
 </details>
