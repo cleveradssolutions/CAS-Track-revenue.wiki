@@ -6,7 +6,7 @@
 ## Integrate the SDK into your app
 ***
 
-The integration of AppsFlyer SDK into your application is presented in the official source.
+The integration of Firebase SDK into your application is presented in the official source.
 
 > - [Android](https://firebase.google.com/docs/android/setup)
 > - [iOS](https://firebase.google.com/docs/ios/setup)
