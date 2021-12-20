@@ -66,6 +66,22 @@ Replace `_YOUR_APP_GUID_` with your App GUID. You can find this in your Kochava 
 <details><summary>Unity3d</summary>
 <p>
 
+#### Initialize CAS SDK
+
+```c#
+class CleverAdsSolutionsDemoScript : MonoBehaviour
+{
+    IMediationManager manager;
+    void Start()
+    {
+        // Initialize CAS
+        manager = builder.Initialize();
+    }
+}
+```
+
+#### Initialize Korchava SDK
+
 We recommend placing the Kochava Configuration Prefab in your launch scene, although this can be done elsewhere if needed. Starting the tracker as early as possible will provide more accurate session reporting and help to ensure the tracker has been started before using it. Keep in mind the tracker can only be configured and started once per launch.
 
 ![](https://s34036.pcdn.co/wp-content/uploads/2019/06/UnitySDKIntegration_BasicConfiguration_20190625.gif)
