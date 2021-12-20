@@ -231,8 +231,8 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
 
         if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
             impressionData.Add( "CPM", adMetaData.cpm.ToString() );
-             impressionData.Add( "PriceAccuracy", 
-                  adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
+            impressionData.Add( "PriceAccuracy", 
+                 adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
         } else { 
              impressionData.Add( "PriceAccuracy", "Undisclosed");
         }
