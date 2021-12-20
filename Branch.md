@@ -351,20 +351,17 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
     {
         // Executed when the ad is begin displayed.
         // AdStatusHandler is information of ad impression.
-        Dictionary<string, string> impressionData = new Dictionary<string, string>();
         
-        impressionData.add(AFInAppEventParameterName.AD_REVENUE_NETWORK_NAME, adMetaData.network.ToString());
-        impressionData.add(AFInAppEventParameterName.AD_REVENUE_AD_TYPE, ad.getAdType().name());
+        BranchEvent branchEvent = new BranchEvent( BranchEventType.VIEW_AD );
 
-        if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
-             impressionData.add(AFInAppEventParameterName.REVENUE, adMetaData.cpm);
-             impressionData.add("PriceAccuracy", 
-                  adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
-        } else { 
-             impressionData.add("PriceAccuracy", "Undisclosed");
-        }
-    
-        AppsFlyer.sendEvent(AFInAppEventType.AD_VIEW, impressionData);
+        branchEvent.SetCurrency( BranchCurrencyType.USD );
+        branchEvent.AddCustomData( "Network", adMetaData.network.ToString() );
+        branchEvent.AddCustomData( "AdType", adMetaData.type.ToString() );
+
+        if ( adMetaData.priceAccuracy != PriceAccuracy.Undisclosed )
+            branchEvent.SetRevenue( (float)adMetaData.cpm );
+
+        branchEvent.AddCustomData( "PriceAccuracy", adMetaData.priceAccuracy.ToString() );
     }
 }
 ```
