@@ -18,6 +18,8 @@ The integration of Singular SDK into your application is presented in the offici
 <details><summary>Android</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and Singular SDK [here](https://support.singular.net/hc/en-us/articles/360037581952-Android-SDK-Basic-Integration#Initializing_the_Singular_SDK).
+
 ```java
 public class GlobalApplication extends Application {
     @Override
@@ -41,6 +43,8 @@ Replace `apiKey` and `secretKey` with your API Key and API Secret. You can find 
 
 <details><summary>iOS</summary>
 <p>
+
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-iOS/wiki/Initialize-SDK) and Singular SDK [here](https://support.singular.net/hc/en-us/articles/360037950591-iOS-SDK-Basic-Integration#Initializing_the_SDK).
 
 ```objective-c
 @implementation AppDelegate
@@ -70,6 +74,8 @@ Replace `apiKey` and `secretKey` with your API Key and API Secret. You can find 
 
 <details><summary>Unity3d</summary>
 <p>
+
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Unity/wiki/Initialize-SDK) and Singular SDK [here](https://support.singular.net/hc/en-us/articles/360037635452-Unity-SDK-Basic-Integration#Setting_Up_the_Basic_Integration).
 
 #### Attach `SingularSDK` script to the prefab on first scene of your Unity project.
 
@@ -130,7 +136,7 @@ class MyActivity extends Activity implements AdCallback {
      // AdStatusHandler is information of ad impression.
 
      if (adStatusHandler.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         SingularAdData data = new SingularAdData("CAS", "USD", adStatusHandler.getCpm())
+         SingularAdData data = new SingularAdData("CAS", "USD", adStatusHandler.getCpm() / 1000)
                  .withAdType(adStatusHandler.getAdType().name())
                  .withNetworkName(adStatusHandler.getNetwork());
 
@@ -176,7 +182,8 @@ Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-iOS/wiki
 
 - (void)willShownWithAd:(id<CASStatusHandler>)adStatus {
     if (adStatus.priceAccuracy != CASPriceAccuracyUndisclosed) {
-        SingularAdData* data = [[SingularAdData alloc] initWithAdPlatfrom: @"CAS" withCurrency: @"USD" withRevenue: [NSNumber numberWithDouble:adStatus.cpm]];
+        double revenue = adStatus.cpm / 1000;
+        SingularAdData* data = [[SingularAdData alloc] initWithAdPlatfrom: @"CAS" withCurrency: @"USD" withRevenue: [NSNumber numberWithDouble:revenue]];
         
         [data setAdType: [self getAdTypeName:adStatus.adType]];
         [data setNetworkName: adStatus.network];
@@ -240,7 +247,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         // AdStatusHandler is information of ad impression.
         if (adMetaData.priceAccuracy != PriceAccuracy.Undisclosed)
         {
-            SingularAdData data = new SingularAdData( "CAS", "USD", adMetaData.cpm )
+            SingularAdData data = new SingularAdData( "CAS", "USD", adMetaData.cpm / 1000 )
                 .WithAdType( adMetaData.type.ToString() )
                 .WithNetworkName( adMetaData.network.ToString() );
 
