@@ -18,6 +18,8 @@ The integration of Adjust SDK into your application is presented in the official
 <details><summary>Android</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and Adjust SDK [here](https://github.com/adjust/android_sdk#basic-setup).
+
 ```java
 public class GlobalApplication extends Application {
     @Override
@@ -53,6 +55,8 @@ Adjust use this environment to distinguish between real traffic and test traffic
 
 <details><summary>iOS</summary>
 <p>
+
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-iOS/wiki/Initialize-SDK) and Adjust SDK [here](https://github.com/adjust/ios_sdk#basic-setup).
 
 ```objective-c
 @implementation AppDelegate
@@ -94,6 +98,8 @@ Adjust use this environment to distinguish between real traffic and test traffic
 
 </p>
 </details>
+
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Unity/wiki/Initialize-SDK) and Adjust SDK [here](https://github.com/adjust/unity_sdk#integrate-the-sdk-into-your-app).
 
 <details><summary>Unity3d</summary>
 <p>
@@ -166,7 +172,7 @@ class MyActivity implements AdCallback {
      adjustEvent.addCallbackParameter("Network", ad.getNetwork());
      
      if(ad.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         adjustEvent.setRevenue(ad.getCpm(), "USD");
+         adjustEvent.setRevenue(ad.getCpm() / 1000, "USD");
          adjustEvent.addCallbackParameter("PriceAccuracy", 
               ad.getPriceAccuracy() == PriceAccuracy.FLOOR ? "FLOOR" : "BID");
      } else { 
@@ -215,7 +221,8 @@ Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-iOS/wiki
     [event addCallbackParameter:@"Network" value:adStatus.network];
     
     if (adStatus.priceAccuracy != CASPriceAccuracyUndisclosed) {
-        [event setRevenue:adStatus.cpm currency:@"USD"];
+        double revenue = adStatus.cpm / 1000;
+        [event setRevenue:revenue currency:@"USD"];
         
         if (adStatus.priceAccuracy == CASPriceAccuracyBid) {
             [event addCallbackParameter:@"PriceAccuracy" value:@"BID"];
@@ -286,7 +293,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         adjustEvent.addCallbackParameter("Network", adMetaData.network.ToString());
      
         if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
-             adjustEvent.setRevenue(adMetaData.cpm, "USD");
+             adjustEvent.setRevenue(adMetaData.cpm / 1000, "USD");
              adjustEvent.addCallbackParameter("PriceAccuracy", 
                   adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
         } else { 
