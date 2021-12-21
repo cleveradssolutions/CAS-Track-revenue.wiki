@@ -18,6 +18,8 @@ The integration of AppMetrica SDK into your application is presented in the offi
 <details><summary>Android</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and AppMetrica SDK [here](https://appmetrica.yandex.ru/docs/mobile-sdk-dg/concepts/android-initialize.html).
+
 ```java
 public class GlobalApplication extends Application {
     @Override
@@ -46,6 +48,8 @@ Replace `{Your_API_key}` with your `API key`. The `API key` is a unique applicat
 <details><summary>iOS</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-iOS/wiki/Initialize-SDK) and AppMetrica SDK [here](https://appmetrica.yandex.ru/docs/mobile-sdk-dg/tasks/ios-quickstart.html#initialization).
+
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey : Any]? = nil) -> Bool
 {
@@ -68,6 +72,8 @@ Replace `{Your_API_key}` with your `API key`. The `API key` is a unique applicat
 
 <details><summary>Unity3d</summary>
 <p>
+
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Unity3d/wiki/Initialize-SDK) and AppMetrica SDK [here](https://appmetrica.yandex.ru/docs/mobile-sdk-dg/concepts/unity-plugin.html#integration).
 
 #### Initialize CAS SDK
 ```c#
@@ -144,14 +150,14 @@ class MyActivity implements AdCallback {
      eventParameters.put("AdType", ad.getAdType().name());
      
      if(ad.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         eventParameters.put("CPM", ad.getCpm());
+         eventParameters.put("CPM", ad.getCpm() / 1000);
          eventParameters.put("PriceAccuracy", 
               ad.getPriceAccuracy() == PriceAccuracy.FLOOR ? "FLOOR" : "BID");
      } else { 
          eventParameters.put("PriceAccuracy", "UNDISCLOSED");
      }
     
-     YandexMetrica.reportEvent("New impression", eventParameters);
+     YandexMetrica.reportEvent("AdImpression", eventParameters);
   }
 }
 ```
@@ -186,7 +192,7 @@ class AdExample : UIViewController, CASCallback {
         var params : [String : Any] = ["AdType": adStatus.adType.description, "Network": adStatus.network]
         
         if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            params["CPM"] = adStatus.cpm
+            params["CPM"] = adStatus.cpm / 1000
             
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
@@ -197,7 +203,7 @@ class AdExample : UIViewController, CASCallback {
             params["PriceAccuracy"] = "UNDISCLOSED"
         }
         
-        YMMYandexMetrica.reportEvent("New impression", parameters: params);
+        YMMYandexMetrica.reportEvent("AdImpression", parameters: params);
     }
 }
 
@@ -243,20 +249,20 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         // Executed when the ad is begin displayed.
         // AdStatusHandler is information of ad impression.
         var metrica = AppMetrica.Instance;
-        Dictionary<string, string> impressionData = new Dictionary<string, string>();
+        Dictionary<string, object> impressionData = new Dictionary<string, object>();
         
         impressionData.Add("Network", adMetaData.network.ToString());
         impressionData.Add( "AdType", adMetaData.type.ToString());
 
         if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
-            impressionData.Add( "CPM", adMetaData.cpm.ToString() );
+            impressionData.Add( "CPM", adMetaData.cpm / 1000 );
              impressionData.Add( "PriceAccuracy", 
                   adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
         } else { 
              impressionData.Add( "PriceAccuracy", "Undisclosed");
         }
     
-        metrica.ReportEvent("New impression", impressionData);
+        metrica.ReportEvent("AdImpression", impressionData);
     }
 }
 ```
