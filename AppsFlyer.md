@@ -167,7 +167,7 @@ class MyActivity implements AdCallback {
      eventValues.put(AFInAppEventParameterName.AD_REVENUE_NETWORK_NAME, adStatusHandler.getNetwork());
 
      if (adStatusHandler.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         eventValues.put(AFInAppEventParameterName.REVENUE, adStatusHandler.getCpm());
+         eventValues.put(AFInAppEventParameterName.REVENUE, adStatusHandler.getCpm() / 1000);
          eventValues.put("PriceAccuracy",
                  adStatusHandler.getPriceAccuracy() == PriceAccuracy.BID ? "BID" : "FLOOR");
      } else {
@@ -210,7 +210,7 @@ class AdExample : UIViewController, CASCallback {
         var params : [String : Any] = [AFEventParamAdRevenueAdType: adStatus.adType.description, AFEventParamAdRevenueNetworkName: adStatus.network]
         
         if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            params[AFEventParamRevenue] = adStatus.cpm
+            params[AFEventParamRevenue] = adStatus.cpm / 1000
             
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
@@ -266,13 +266,13 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
     {
         // Executed when the ad is begin displayed.
         // AdStatusHandler is information of ad impression.
-        Dictionary<string, string> impressionData = new Dictionary<string, string>();
+        Dictionary<string, object> impressionData = new Dictionary<string, object>();
         
         impressionData.add(AFInAppEventParameterName.AD_REVENUE_NETWORK_NAME, adMetaData.network.ToString());
         impressionData.add(AFInAppEventParameterName.AD_REVENUE_AD_TYPE, ad.getAdType().name());
 
         if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
-             impressionData.add(AFInAppEventParameterName.REVENUE, adMetaData.cpm);
+             impressionData.add(AFInAppEventParameterName.REVENUE, adMetaData.cpm / 1000);
              impressionData.add("PriceAccuracy", 
                   adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
         } else { 
