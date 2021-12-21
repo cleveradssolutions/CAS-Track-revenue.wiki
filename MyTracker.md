@@ -18,6 +18,8 @@ The integration of MyTracker SDK into your application is presented in the offic
 <details><summary>Android</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and Adjust SDK [here](https://tracker.my.com/docs/sdk/android/api?lang=ru#initialize).
+
 ```java
 public class GlobalApplication extends Application {
     @Override
@@ -41,6 +43,8 @@ Replace `SDK_KEY` with your SDK Key. You can find this in your myTarget [dashboa
 <details><summary>iOS</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-iOS/wiki/Initialize-SDK) and Adjust SDK [here](https://tracker.my.com/docs/sdk/ios/api?lang=ru#initialize).
+
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey : Any]? = nil) -> Bool
 {
@@ -63,6 +67,8 @@ Replace `SDK_KEY` with your SDK Key. You can find this in your myTarget [dashboa
 
 <details><summary>Unity3d</summary>
 <p>
+
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Unity/wiki/Initialize-SDK) and Adjust SDK [here](https://tracker.my.com/docs/sdk/unity/api?lang=ru#initialize).
 
 ```c#
 class CleverAdsSolutionsDemoScript : MonoBehaviour
@@ -99,7 +105,6 @@ Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-Android/
 class MyActivity extends Activity implements AdCallback {
   MediationManager manager; 
   CASBannerView banner;
-  FirebaseAnalytics mFirebaseAnalytics;
 
   void createBanner() {
       banner = new CASBannerView(this, manager);
@@ -126,7 +131,7 @@ class MyActivity extends Activity implements AdCallback {
      eventParams.put("Network", adStatusHandler.getNetwork());
 
      if (adStatusHandler.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         eventParams.put("Revenue", String.valueOf(adStatusHandler.getCpm()));
+         eventParams.put("Revenue", String.format("%f", cpm / 1000));
          eventParams.put("PriceAccuracy",
                  adStatusHandler.getPriceAccuracy() == PriceAccuracy.BID ? "BID" : "FLOOR");
      } else {
@@ -168,7 +173,7 @@ class AdExample : UIViewController, CASCallback {
         var params : [String : String] = ["AdType": adStatus.adType.description, "Network": adStatus.network]
                 
         if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            params["CPM"] = String(adStatus.cpm)
+            params["Revenue"] = String(format: "%f", adStatus.cpm / 1000)
                     
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
@@ -230,7 +235,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         impressionData.Add( "AdType", adMetaData.type.ToString());
 
         if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
-            impressionData.Add( "CPM", adMetaData.cpm.ToString() );
+            impressionData.Add( "Revenue", Convert.ToDecimal( cpm / 1000 ).ToString());
             impressionData.Add( "PriceAccuracy", 
                  adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
         } else { 
