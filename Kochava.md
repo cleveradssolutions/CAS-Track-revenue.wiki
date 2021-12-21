@@ -18,6 +18,8 @@ The integration of Kochava SDK into your application is presented in the officia
 <details><summary>Android</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and Kochava SDK [here](https://support.kochava.com/sdk-integration/android-sdk-integration/).
+
 ```java
 public class GlobalApplication extends Application {
     @Override
@@ -43,6 +45,8 @@ Replace `_YOUR_APP_GUID_` with your App GUID. You can find this in your Kochava 
 <details><summary>iOS</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-iOS/wiki/Initialize-SDK) and Kochava SDK [here](https://support.kochava.com/sdk-integration/ios-sdk-integration/).
+
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey : Any]? = nil) -> Bool
 {
@@ -67,6 +71,8 @@ Replace `_YOUR_APP_GUID_` with your App GUID. You can find this in your Kochava 
 <p>
 
 #### Initialize CAS SDK
+
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Unity/wiki/Initialize-SDK) and Kochava SDK [here](https://support.kochava.com/sdk-integration/unity-sdk-integration/).
 
 ```c#
 class CleverAdsSolutionsDemoScript : MonoBehaviour
@@ -130,7 +136,7 @@ class MyActivity extends Activity implements AdCallback {
 
 
      if (adStatusHandler.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         event.setPrice(adStatusHandler.getCpm());
+         event.setPrice(adStatusHandler.getCpm() / 1000);
          event.addCustom("PriceAccuracy",
                  adStatusHandler.getPriceAccuracy() == PriceAccuracy.BID ? "BID" : "FLOOR");
      } else {
@@ -178,7 +184,7 @@ class AdExample : UIViewController, CASCallback {
         var params : [String : String]
         
         if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            event.priceDoubleNumber = NSNumber(value: adStatus.cpm)
+            event.priceDoubleNumber = NSNumber(value: adStatus.cpm / 1000)
             
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
@@ -243,7 +249,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         adEvent.currency = "USD";
 
         if ( adMetaData.priceAccuracy != PriceAccuracy.Undisclosed )
-            adEvent.price = adMetaData.cpm;
+            adEvent.price = adMetaData.cpm / 1000;
 
         adEvent.SetCustomValue( "PriceAccuracy", adMetaData.priceAccuracy.ToString() );
 
