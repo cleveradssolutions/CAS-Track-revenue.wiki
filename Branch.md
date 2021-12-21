@@ -139,7 +139,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
 
 Add the Branch prefab asset to the first scene of your Unity project
 
-![](https://help.branch.io/images/pages/apps/unity-settings.png)
+<img src="https://help.branch.io/images/pages/apps/unity-settings.png" width="315">
 
 > Do not forget to click on the Update iOS Wrapper and the Update Android Manifest buttons once you are done.
 
