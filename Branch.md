@@ -18,6 +18,8 @@ The integration of Branch SDK into your application is presented in the official
 <details><summary>Android</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and Adjust SDK [here](https://help.branch.io/developers-hub/docs/android-full-reference).
+
 - Add Branch to your CustomApplicationClass.java
 
 ```java
@@ -77,6 +79,8 @@ public class LauncherActivity extends AppCompatActivity {
 <details><summary>iOS</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-iOS/wiki/Initialize-SDK) and Adjust SDK [here](https://help.branch.io/developers-hub/docs/ios-full-reference).
+
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey : Any]? = nil) -> Bool
 {
@@ -118,6 +122,8 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
 
 <details><summary>Unity3d</summary>
 <p>
+
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Unity/wiki/Initialize-SDK) and Adjust SDK [here](https://help.branch.io/developers-hub/docs/unity).
 
 #### Configure App
 
@@ -250,7 +256,7 @@ class MyActivity implements AdCallback {
      }
 
      if (adStatusHandler.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         event.setRevenue(adStatusHandler.getCpm());
+         event.setRevenue(adStatusHandler.getCpm() / 1000);
          event.addCustomDataProperty("PriceAccuracy",
                  adStatusHandler.getPriceAccuracy() == PriceAccuracy.BID ? "BID" : "FLOOR");
      } else {
@@ -308,7 +314,7 @@ class AdExample : UIViewController, CASCallback {
         }
         
         if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            let cpm = NSDecimalNumber.init(value: adStatus.cpm)
+            let cpm = NSDecimalNumber.init(value: adStatus.cpm / 1000)
             event.revenue = cpm
             
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
@@ -375,7 +381,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         branchEvent.AddCustomData( "AdType", adMetaData.type.ToString() );
 
         if ( adMetaData.priceAccuracy != PriceAccuracy.Undisclosed )
-            branchEvent.SetRevenue( (float)adMetaData.cpm );
+            branchEvent.SetRevenue( (float)adMetaData.cpm / 1000.0f );
 
         branchEvent.AddCustomData( "PriceAccuracy", adMetaData.priceAccuracy.ToString() );
         Branch.sendEvent(branchEvent);
