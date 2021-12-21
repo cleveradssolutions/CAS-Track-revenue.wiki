@@ -99,10 +99,10 @@ Adjust use this environment to distinguish between real traffic and test traffic
 </p>
 </details>
 
-More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Unity/wiki/Initialize-SDK) and Adjust SDK [here](https://github.com/adjust/unity_sdk#integrate-the-sdk-into-your-app).
-
 <details><summary>Unity3d</summary>
 <p>
+
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Unity/wiki/Initialize-SDK) and Adjust SDK [here](https://github.com/adjust/unity_sdk#integrate-the-sdk-into-your-app).
 
 ```c#
 class CleverAdsSolutionsDemoScript : MonoBehaviour
