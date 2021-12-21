@@ -138,7 +138,7 @@ class MyActivity extends Activity implements AdCallback {
          eventParams.put("PriceAccuracy", "UNDISCLOSED");
      }
 
-     MyTracker.trackEvent("New impression", eventParams);
+     MyTracker.trackEvent("AdImpression", eventParams);
   }
 }
 ```
@@ -184,7 +184,7 @@ class AdExample : UIViewController, CASCallback {
             params["PriceAccuracy"] = "UNDISCLOSED"
         }
              
-        MRMyTracker.trackEvent(withName: "New impression", eventParams: params)
+        MRMyTracker.trackEvent(withName: "AdImpression", eventParams: params)
     }
 }
 
@@ -242,7 +242,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
              impressionData.Add( "PriceAccuracy", "Undisclosed");
         }
 
-        MyTracker.TrackEvent( "New impression", impressionData );
+        MyTracker.TrackEvent( "AdImpression", impressionData );
     }
 }
 ```
