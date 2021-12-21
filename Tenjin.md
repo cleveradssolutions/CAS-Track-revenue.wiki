@@ -76,7 +76,7 @@ Replace `API_KEY` with your API Key. You can find this in your Tenjin [dashboard
 <details><summary>Unity3d</summary>
 <p>
 
-More information about initialization of CAS SDK [here](More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and Tenjin SDK [here](https://docs.tenjin.com/en/send-events/android.html).
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and Tenjin SDK [here](https://docs.tenjin.com/en/send-events/android.html).
 
 ```c#
 class CleverAdsSolutionsDemoScript : MonoBehaviour
