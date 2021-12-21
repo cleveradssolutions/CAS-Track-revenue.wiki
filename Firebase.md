@@ -18,6 +18,8 @@ The integration of Firebase SDK into your application is presented in the offici
 <details><summary>Android</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and Firebase SDK [here](https://firebase.google.com/docs/analytics/get-started?platform=android).
+
 ```java
 public class GlobalApplication extends Application {
     @Override
@@ -50,6 +52,8 @@ public class MyActivity extends Activity {
 <details><summary>iOS</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-iOS/wiki/Initialize-SDK) and Firebase SDK [here](https://firebase.google.com/docs/analytics/get-started?platform=ios).
+
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey : Any]? = nil) -> Bool
 {
@@ -69,6 +73,8 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 
 <details><summary>Unity3d</summary>
 <p>
+
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Unity/wiki/Initialize-SDK) and Firebase SDK [here](https://firebase.google.com/docs/analytics/unity/start).
 
 ```c#
 class CleverAdsSolutionsDemoScript : MonoBehaviour
@@ -138,7 +144,7 @@ class MyActivity extends Activity implements AdCallback {
      bundle.putString(FirebaseAnalytics.Param.AD_FORMAT, adStatusHandler.getAdType().name());
 
      if (adStatusHandler.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         bundle.putString(FirebaseAnalytics.Param.PRICE, String.valueOf(adStatusHandler.getCpm()));
+         bundle.putDouble(FirebaseAnalytics.Param.PRICE, adStatusHandler.getCpm() / 1000);
          bundle.putString("PriceAccuracy",
                  adStatusHandler.getPriceAccuracy() == PriceAccuracy.BID ? "BID" : "FLOOR");
      } else {
@@ -177,13 +183,13 @@ class AdExample : UIViewController, CASCallback {
     }
 
     func willShown(ad adStatus: CASStatusHandler) {
-        var params : [String : String] = [AnalyticsParameterAdFormat : adStatus.adType.description,
+        var params : [String : Any] = [AnalyticsParameterAdFormat : adStatus.adType.description,
                                           AnalyticsParameterAdSource : adStatus.network,
                                           AnalyticsParameterCurrency : "USD"]
         
         
         if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            params[AnalyticsParameterValue] = String(format: "%f", adStatus.cpm)
+            params[AnalyticsParameterValue] = adStatus.cpm / 1000
             
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
@@ -254,7 +260,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         if ( adMetaData.priceAccuracy != PriceAccuracy.Undisclosed )
             firebaseParams.Add( new Firebase.Analytics.Parameter( 
                  Firebase.Analytics.FirebaseAnalytics.ParameterValue, 
-                 adMetaData.cpm.ToString() ) );
+                 adMetaData.cpm / 1000 ) );
 
         firebaseParams.Add( new Firebase.Analytics.Parameter( 
             "PriceAccuracy", 
