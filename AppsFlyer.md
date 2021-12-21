@@ -18,6 +18,8 @@ The integration of AppsFlyer SDK into your application is presented in the offic
 <details><summary>Android</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and AppsFlyer SDK [here](https://dev.appsflyer.com/hc/docs/integrate-android-sdk).
+
 ```java
 public class GlobalApplication extends Application {
     @Override
@@ -44,6 +46,8 @@ Replace `<AF_DEV_KEY>` with your `AppsFlyer dev key`. Get the [AppsFlyer dev key
 <details><summary>iOS</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-iOS/wiki/Initialize-SDK) and AppsFlyer SDK [here](https://dev.appsflyer.com/hc/docs/integrate-ios-sdk).
+
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey : Any]? = nil) -> Bool
 {
@@ -69,6 +73,8 @@ Replace `<AF_DEV_KEY>` with your `AppsFlyer dev key`. Get the [AppsFlyer dev key
 
 <details><summary>Unity3d</summary>
 <p>
+
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Unity/wiki/Initialize-SDK) and AppsFlyer SDK [here](https://support.appsflyer.com/hc/ru/articles/360007314277-Руководство-по-интеграции-плагина-для-Unity-V6-для-разработчиков#интеграция).
 
 #### Initialize AppsFlyer SDK
 
