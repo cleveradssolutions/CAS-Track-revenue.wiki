@@ -18,7 +18,7 @@ The integration of Branch SDK into your application is presented in the official
 <details><summary>Android</summary>
 <p>
 
-More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and Adjust SDK [here](https://help.branch.io/developers-hub/docs/android-full-reference).
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and Branch SDK [here](https://help.branch.io/developers-hub/docs/android-full-reference).
 
 - Add Branch to your CustomApplicationClass.java
 
@@ -79,7 +79,7 @@ public class LauncherActivity extends AppCompatActivity {
 <details><summary>iOS</summary>
 <p>
 
-More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-iOS/wiki/Initialize-SDK) and Adjust SDK [here](https://help.branch.io/developers-hub/docs/ios-full-reference).
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-iOS/wiki/Initialize-SDK) and Branch SDK [here](https://help.branch.io/developers-hub/docs/ios-full-reference).
 
 ```swift
 func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey : Any]? = nil) -> Bool
@@ -123,7 +123,7 @@ func application(_ application: UIApplication, didReceiveRemoteNotification user
 <details><summary>Unity3d</summary>
 <p>
 
-More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Unity/wiki/Initialize-SDK) and Adjust SDK [here](https://help.branch.io/developers-hub/docs/unity).
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Unity/wiki/Initialize-SDK) and Branch SDK [here](https://help.branch.io/developers-hub/docs/unity).
 
 #### Configure App
 
