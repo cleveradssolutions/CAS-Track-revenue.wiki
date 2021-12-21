@@ -150,7 +150,7 @@ class MyActivity implements AdCallback {
      eventParameters.put("AdType", ad.getAdType().name());
      
      if(ad.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         eventParameters.put("CPM", ad.getCpm() / 1000);
+         eventParameters.put("Revenue", ad.getCpm() / 1000);
          eventParameters.put("PriceAccuracy", 
               ad.getPriceAccuracy() == PriceAccuracy.FLOOR ? "FLOOR" : "BID");
      } else { 
@@ -192,7 +192,7 @@ class AdExample : UIViewController, CASCallback {
         var params : [String : Any] = ["AdType": adStatus.adType.description, "Network": adStatus.network]
         
         if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            params["CPM"] = adStatus.cpm / 1000
+            params["Revenue"] = adStatus.cpm / 1000
             
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
@@ -252,11 +252,11 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         Dictionary<string, object> impressionData = new Dictionary<string, object>();
         
         impressionData.Add("Network", adMetaData.network.ToString());
-        impressionData.Add( "AdType", adMetaData.type.ToString());
+        impressionData.Add("AdType", adMetaData.type.ToString());
 
         if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
-            impressionData.Add( "CPM", adMetaData.cpm / 1000 );
-             impressionData.Add( "PriceAccuracy", 
+            impressionData.Add( "Revenue", adMetaData.cpm / 1000 );
+            impressionData.Add( "PriceAccuracy", 
                   adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
         } else { 
              impressionData.Add( "PriceAccuracy", "Undisclosed");
