@@ -18,6 +18,8 @@ The integration of Tenjin SDK into your application is presented in the official
 <details><summary>Android</summary>
 <p>
 
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and Tenjin SDK [here](https://docs.tenjin.com/en/send-events/android.html).
+
 ```java
 public class GlobalApplication extends Application {
     @Override
@@ -41,6 +43,8 @@ Replace `API_KEY` with your API Key. You can find this in your Tenjin [dashboard
 
 <details><summary>iOS</summary>
 <p>
+
+More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-iOS/wiki/Initialize-SDK) and Tenjin SDK [here](https://docs.tenjin.com/en/send-events/ios.html).
 
 ```objective-c
 @implementation AppDelegate
@@ -71,6 +75,8 @@ Replace `API_KEY` with your API Key. You can find this in your Tenjin [dashboard
 
 <details><summary>Unity3d</summary>
 <p>
+
+More information about initialization of CAS SDK [here](More information about initialization of CAS SDK [here](https://github.com/cleveradssolutions/CAS-Android/wiki/Initialize-SDK) and Tenjin SDK [here](https://docs.tenjin.com/en/send-events/android.html).).
 
 ```c#
 class CleverAdsSolutionsDemoScript : MonoBehaviour
@@ -154,24 +160,15 @@ class MyActivity extends Activity implements AdCallback {
      // Executed when the ad is begin displayed.
      // AdStatusHandler is information of ad impression.
 
+ 
      String apiKey = "<API_KEY>";
      TenjinSDK instance = TenjinSDK.getInstance(this, apiKey);
-
-     Map<String, String> eventParams = new HashMap<>();
-
-     eventParams.put("AdType", adStatusHandler.getAdType().name());
-     eventParams.put("Currency", "USD");
-
+     
+     
      if (adStatusHandler.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         eventParams.put("Revenue", String.valueOf(adStatusHandler.getCpm()));
-         eventParams.put("PriceAccuracy",
-                 adStatusHandler.getPriceAccuracy() == PriceAccuracy.BID ? "BID" : "FLOOR");
-     } else {
-         eventParams.put("PriceAccuracy", "UNDISCLOSED");
-     }
-
-     instance.eventAdImpression(adStatusHandler.getNetwork(), new JSONObject(eventParams));
-  }
+         instance.eventWithNameAndValue("AdImpression", cpm / 1000);  
+     } 
+   }
 }
 ```
 
@@ -211,7 +208,8 @@ Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-iOS/wiki
 
 - (void) willShownWithAd:(id<CASStatusHandler>)adStatus {
     if (adStatus.priceAccuracy != CASPriceAccuracyUndisclosed) {
-        [TenjinSDK sendEventWithName:@"New Impression" andEventValue:[[NSNumber numberWithDouble:adStatus.cpm] stringValue]];
+        double revenue = adStatus.cpm / 1000;
+        [TenjinSDK sendEventWithName:@"AdImpression" andEventValue:[[NSNumber numberWithDouble:revenue] stringValue]];
     }
 }
 ```
@@ -259,7 +257,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
             var tenjin = Tenjin.getInstance( "<API_KEY>" );
             tenjin.Connect();
 
-            tenjin.SendEvent( "New impression", adMetaData.cpm.ToString() );
+            tenjin.SendEvent( "AdImpression", adMetaData.cpm / 1000 );
         }
     }
 }
