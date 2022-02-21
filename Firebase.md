@@ -144,7 +144,7 @@ class MyActivity extends Activity implements AdCallback {
      bundle.putString(FirebaseAnalytics.Param.AD_FORMAT, adStatusHandler.getAdType().name());
 
      if (adStatusHandler.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         bundle.putDouble(FirebaseAnalytics.Param.PRICE, adStatusHandler.getCpm() / 1000);
+         bundle.putDouble(FirebaseAnalytics.Param.VALUE, adStatusHandler.getCpm() / 1000 * 0.9);
          bundle.putString("PriceAccuracy",
                  adStatusHandler.getPriceAccuracy() == PriceAccuracy.BID ? "BID" : "FLOOR");
      } else {
