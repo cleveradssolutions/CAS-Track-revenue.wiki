@@ -189,7 +189,7 @@ class AdExample : UIViewController, CASCallback {
         
         
         if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            params[AnalyticsParameterValue] = adStatus.cpm / 1000
+            params[AnalyticsParameterValue] = adStatus.cpm / 1000 * 0.9
             
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
@@ -260,7 +260,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         if ( adMetaData.priceAccuracy != PriceAccuracy.Undisclosed )
             firebaseParams.Add( new Firebase.Analytics.Parameter( 
                  Firebase.Analytics.FirebaseAnalytics.ParameterValue, 
-                 adMetaData.cpm / 1000 ) );
+                 adMetaData.cpm / 1000 * 0.9 ) );
 
         firebaseParams.Add( new Firebase.Analytics.Parameter( 
             "PriceAccuracy", 
