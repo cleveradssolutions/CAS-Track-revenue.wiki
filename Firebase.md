@@ -144,7 +144,7 @@ class MyActivity extends Activity implements AdCallback {
      bundle.putString(FirebaseAnalytics.Param.AD_FORMAT, adStatusHandler.getAdType().name());
 
      if (adStatusHandler.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         bundle.putDouble(FirebaseAnalytics.Param.VALUE, adStatusHandler.getCpm() / 1000 * 0.9);
+         bundle.putDouble(FirebaseAnalytics.Param.VALUE, adStatusHandler.getCpm() / 1000 );
          bundle.putString("PriceAccuracy",
                  adStatusHandler.getPriceAccuracy() == PriceAccuracy.BID ? "BID" : "FLOOR");
      } else {
@@ -189,7 +189,7 @@ class AdExample : UIViewController, CASCallback {
         
         
         if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            params[AnalyticsParameterValue] = adStatus.cpm / 1000 * 0.9
+            params[AnalyticsParameterValue] = adStatus.cpm / 1000 
             
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
@@ -260,7 +260,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         if ( adMetaData.priceAccuracy != PriceAccuracy.Undisclosed )
             firebaseParams.Add( new Firebase.Analytics.Parameter( 
                  Firebase.Analytics.FirebaseAnalytics.ParameterValue, 
-                 adMetaData.cpm / 1000 * 0.9 ) );
+                 adMetaData.cpm / 1000 ) );
 
         firebaseParams.Add( new Firebase.Analytics.Parameter( 
             "PriceAccuracy", 
