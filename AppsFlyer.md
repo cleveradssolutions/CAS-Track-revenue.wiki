@@ -167,7 +167,7 @@ class MyActivity implements AdCallback {
      eventValues.put(AFInAppEventParameterName.AD_REVENUE_NETWORK_NAME, adStatusHandler.getNetwork());
 
      if (adStatusHandler.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         eventValues.put(AFInAppEventParameterName.REVENUE, adStatusHandler.getCpm() / 1000 * 0.9);
+         eventValues.put(AFInAppEventParameterName.REVENUE, adStatusHandler.getCpm() / 1000);
          eventValues.put("PriceAccuracy",
                  adStatusHandler.getPriceAccuracy() == PriceAccuracy.BID ? "BID" : "FLOOR");
      } else {
@@ -210,7 +210,7 @@ class AdExample : UIViewController, CASCallback {
         var params : [String : Any] = [AFEventParamAdRevenueAdType: adStatus.adType.description, AFEventParamAdRevenueNetworkName: adStatus.network]
         
         if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            params[AFEventParamRevenue] = adStatus.cpm / 1000 * 0.9
+            params[AFEventParamRevenue] = adStatus.cpm / 1000
             
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
@@ -272,7 +272,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         impressionData.add(AFInAppEventParameterName.AD_REVENUE_AD_TYPE, ad.getAdType().name());
 
         if(adMetaData.priceAccuracy != PriceAccuracy.Undisclosed) {
-             impressionData.add(AFInAppEventParameterName.REVENUE, adMetaData.cpm / 1000 * 0.9);
+             impressionData.add(AFInAppEventParameterName.REVENUE, adMetaData.cpm / 1000);
              impressionData.add("PriceAccuracy", 
                   adMetaData.priceAccuracy == PriceAccuracy.Floor ? "Floor" : "Bid");
         } else { 
