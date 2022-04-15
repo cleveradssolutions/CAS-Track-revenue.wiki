@@ -139,14 +139,16 @@ class MyActivity extends Activity implements AdCallback {
      // AdStatusHandler is information of ad impression.
 
      Bundle bundle = new Bundle();
+     bundle.putString(FirebaseAnalytics.Param.AD_PLATFORM, "CAS")
+     bundle.putString(FirebaseAnalytics.Param.AD_UNIT_NAME, ad.identifier)
      bundle.putString(FirebaseAnalytics.Param.CURRENCY, "USD");
-     bundle.putString(FirebaseAnalytics.Param.AD_SOURCE, adStatusHandler.getNetwork());
-     bundle.putString(FirebaseAnalytics.Param.AD_FORMAT, adStatusHandler.getAdType().name());
+     bundle.putString(FirebaseAnalytics.Param.AD_SOURCE, ad.getNetwork());
+     bundle.putString(FirebaseAnalytics.Param.AD_FORMAT, ad.getAdType().name());
 
-     if (adStatusHandler.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         bundle.putDouble(FirebaseAnalytics.Param.VALUE, adStatusHandler.getCpm() / 1000 );
+     if (ad.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
+         bundle.putDouble(FirebaseAnalytics.Param.VALUE, ad.getCpm() / 1000 );
          bundle.putString("PriceAccuracy",
-                 adStatusHandler.getPriceAccuracy() == PriceAccuracy.BID ? "BID" : "FLOOR");
+                 ad.getPriceAccuracy() == PriceAccuracy.BID ? "BID" : "FLOOR");
      } else {
          bundle.putString("PriceAccuracy", "UNDISCLOSED");
      }
@@ -182,14 +184,16 @@ class AdExample : UIViewController, CASCallback {
         manager.presentRewardedAd(fromRootViewController: self, callback: self)
     }
 
-    func willShown(ad adStatus: CASStatusHandler) {
-        var params : [String : Any] = [AnalyticsParameterAdFormat : adStatus.adType.description,
-                                          AnalyticsParameterAdSource : adStatus.network,
-                                          AnalyticsParameterCurrency : "USD"]
+    func willShown(ad: CASStatusHandler) {
+        var params : [String : Any] = [AnalyticsParameterAdFormat : ad.adType.description,
+                                          AnalyticsParameterAdSource : ad.network,
+                                          AnalyticsParameterCurrency : "USD"
+                                          AnalyticsParameterAdPlatform : "CAS"
+                                          AnalyticsParameterAdUnitName : ad.identifier ]
         
         
-        if (adStatus.priceAccuracy != CASPriceAccuracy.undisclosed) {
-            params[AnalyticsParameterValue] = adStatus.cpm / 1000 
+        if (ad.priceAccuracy != CASPriceAccuracy.undisclosed) {
+            params[AnalyticsParameterValue] = ad.cpm / 1000 
             
             if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
@@ -247,6 +251,12 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
         // AdStatusHandler is information of ad impression.
         List<Firebase.Analytics.Parameter> firebaseParams = new List<Firebase.Analytics.Parameter>();
 
+        firebaseParams.Add( new Firebase.Analytics.Parameter( 
+            Firebase.Analytics.FirebaseAnalytics.ParameterAdPlatform, 
+            "CAS" ) );
+        firebaseParams.Add( new Firebase.Analytics.Parameter( 
+            Firebase.Analytics.FirebaseAnalytics.ParameterAdUnitName, 
+            adMetaData.identifier ) );
         firebaseParams.Add( new Firebase.Analytics.Parameter( 
             Firebase.Analytics.FirebaseAnalytics.ParameterAdFormat, 
             adMetaData.type.ToString() ) );
