@@ -140,7 +140,7 @@ class MyActivity extends Activity implements AdCallback {
 
      Bundle bundle = new Bundle();
      bundle.putString(FirebaseAnalytics.Param.AD_PLATFORM, "CAS")
-     bundle.putString(FirebaseAnalytics.Param.AD_UNIT_NAME, ad.identifier)
+     bundle.putString(FirebaseAnalytics.Param.AD_UNIT_NAME, ad.getIdentifier())
      bundle.putString(FirebaseAnalytics.Param.CURRENCY, "USD");
      bundle.putString(FirebaseAnalytics.Param.AD_SOURCE, ad.getNetwork());
      bundle.putString(FirebaseAnalytics.Param.AD_FORMAT, ad.getAdType().name());
