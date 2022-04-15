@@ -195,7 +195,7 @@ class AdExample : UIViewController, CASCallback {
         if (ad.priceAccuracy != CASPriceAccuracy.undisclosed) {
             params[AnalyticsParameterValue] = ad.cpm / 1000 
             
-            if (adStatus.priceAccuracy == CASPriceAccuracy.bid) {
+            if (ad.priceAccuracy == CASPriceAccuracy.bid) {
                 params["PriceAccuracy"] = "BID"
             } else {
                 params["PriceAccuracy"] = "FLOOR"
