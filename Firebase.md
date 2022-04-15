@@ -256,7 +256,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
             "CAS" ) );
         firebaseParams.Add( new Firebase.Analytics.Parameter( 
             Firebase.Analytics.FirebaseAnalytics.ParameterAdUnitName, 
-            adMetaData.identifier ) );
+            manager.managerID ) );
         firebaseParams.Add( new Firebase.Analytics.Parameter( 
             Firebase.Analytics.FirebaseAnalytics.ParameterAdFormat, 
             adMetaData.type.ToString() ) );
