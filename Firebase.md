@@ -153,7 +153,7 @@ class MyActivity extends Activity implements AdCallback {
          bundle.putString("PriceAccuracy", "UNDISCLOSED");
      }
 
-     mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.AD_IMPRESSION, bundle);
+     mFirebaseAnalytics.logEvent("ad_cas_impression", bundle);
   }
 }
 ```
@@ -204,7 +204,7 @@ class AdExample : UIViewController, CASCallback {
             params["PriceAccuracy"] = "UNDISCLOSED"
         }
         
-        Analytics.logEvent(AnalyticsEventAdImpression, parameters: params)
+        Analytics.logEvent("ad_cas_impression", parameters: params)
     }
 }
 
@@ -277,7 +277,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
             adMetaData.priceAccuracy.ToString() ) );
 
         Firebase.Analytics.FirebaseAnalytics.LogEvent( 
-            Firebase.Analytics.FirebaseAnalytics.EventAdImpression, 
+            "ad_cas_impression", 
             firebaseParams.ToArray() );
     }
 }
