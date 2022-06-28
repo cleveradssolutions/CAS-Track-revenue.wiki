@@ -256,7 +256,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
             var tenjin = Tenjin.getInstance( "<API_KEY>" );
             tenjin.Connect();
 
-            tenjin.SendEvent( "AdImpression", adMetaData.cpm / 1000 * 0.9 );
+            tenjin.SendEvent( "AdImpression", adMetaData.cpm / 1000 );
         }
     }
 }
