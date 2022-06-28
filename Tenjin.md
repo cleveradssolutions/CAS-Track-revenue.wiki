@@ -165,7 +165,7 @@ class MyActivity extends Activity implements AdCallback {
      TenjinSDK instance = TenjinSDK.getInstance(this, apiKey);
      
      if (adStatusHandler.getPriceAccuracy() != PriceAccuracy.UNDISCLOSED) {
-         instance.eventWithNameAndValue("AdImpression", cpm / 1000 * 0.9);  
+         instance.eventWithNameAndValue("AdImpression", cpm / 1000);  
      } 
    }
 }
@@ -207,7 +207,7 @@ Use our [Ad Content Callback](https://github.com/cleveradssolutions/CAS-iOS/wiki
 
 - (void) willShownWithAd:(id<CASStatusHandler>)adStatus {
     if (adStatus.priceAccuracy != CASPriceAccuracyUndisclosed) {
-        double revenue = adStatus.cpm / 1000 * 0.9;
+        double revenue = adStatus.cpm / 1000;
         [TenjinSDK sendEventWithName:@"AdImpression" andEventValue:[[NSNumber numberWithDouble:revenue] stringValue]];
     }
 }
