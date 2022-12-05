@@ -225,7 +225,6 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
     
     void Start()  
     {
-        manager.OnBannerAdOpening += onAdOpening;
         manager.OnInterstitialAdOpening += onAdOpening;
         manager.OnRewardedAdOpening += onAdOpening;
     }
@@ -277,7 +276,7 @@ class CleverAdsSolutionsDemoScript : MonoBehaviour
             adMetaData.priceAccuracy.ToString() ) );
 
         Firebase.Analytics.FirebaseAnalytics.LogEvent( 
-            "ad_cas_impression", 
+            "ad_impression", 
             firebaseParams.ToArray() );
     }
 }
